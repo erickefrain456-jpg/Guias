@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de las Flores Amarillas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050505;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Pantalla de inicio */
+        #start-screen {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        #start-screen h1 {
+            color: #ffe600;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 230, 0, 0.8);
+        }
+
+        /* Contenedor interactivo */
+        #main-content {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .title {
+            position: absolute;
+            top: 5%;
+            width: 100%;
+            text-align: center;
+            color: #ffe600;
+            font-size: 1.8rem;
+            text-shadow: 0 0 15px #ffe600;
+            z-index: 5;
+        }
+
+        /* Corazón resplandeciente central */
+        .heart-center {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255,230,0,0.8) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            text-shadow: 0 0 20px #ffe600;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        /* Tarjeta de Dedicatoria */
+        #card {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            max-width: 350px;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid #ffe600;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(255, 230, 0, 0.4);
+            z-index: 20;
+            text-align: center;
+        }
+
+        #card h2 {
+            color: #ffe600;
+            margin-bottom: 15px;
+        }
+
+        #card p {
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #ffe600;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Animaciones */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.8; }
+            to { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
+        .floating-element {
+            position: absolute;
+            color: #ffe600;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh) rotate(0deg); }
+            to { transform: translateY(-10vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen" onclick="startExperience()">
+        <h1>Toca para iniciar 🌻</h1>
+    </div>
+
+    <div id="main-content">
+        <div class="title">Feliz Día de las Flores Amarillas 🌻</div>
+        
+        <div class="heart-center" onclick="openCard()">🌻</div>
+
+        <div id="card">
+            <span class="close-btn" onclick="closeCard()">✕</span>
+            <h2>Para ti 🌻</h2>
+            <p>Hay personas que llegan y sin darse cuenta, hacen que muchos de tus días sean mejores. Así eres tú para mí.</p>
+            <p>Gracias por cada momento compartido, por las risas y por estar ahí incluso en lo simple.</p>
+            <p>Que esta flor amarilla te recuerde hoy y siempre lo especial que eres.</p>
+        </div>
+    </div>
+
+    <script>
+        function startExperience() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            createParticles();
+        }
+
+        function openCard() {
+            document.getElementById('card').style.display = 'block';
+        }
+
+        function closeCard() {
+            document.getElementById('card').style.display = 'none';
+        }
+
+        // Generar partículas de luz y girasoles flotantes
+        function createParticles() {
+            const container = document.getElementById('main-content');
+            const items = ['🌻', '✨', '🌻', '🌻'];
+            
+            for (let i = 0; i < 30; i++) {
+                const el = document.createElement('div');
+                el.classList.add('floating-element');
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                el.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(el);
+            }
+        }
+    </script>
+</body>
+</html>
