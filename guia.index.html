@@ -1,0 +1,295 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo organizar tus ingresos: Guía práctica para principiantes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes softPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .pulse-soft {
+            animation: softPulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Barra Superior de Oferta con Contador Regresivo de 5 Minutos -->
+    <div class="sticky top-0 z-50 bg-slate-900 text-white border-b border-emerald-500/30 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+            <span class="flex items-center gap-1.5 text-emerald-400 font-semibold pulse-soft">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Oferta especial por tiempo limitado
+            </span>
+            <span class="hidden sm:inline text-slate-400">|</span>
+            <div class="flex items-center gap-2">
+                <span class="text-slate-200">Termina en:</span>
+                <span id="top-timer" class="bg-emerald-600 text-white font-mono font-bold px-2.5 py-0.5 rounded-md text-sm tracking-wider shadow-inner">
+                    05:00
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encabezado Principal / Hero -->
+    <header class="relative bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-20 sm:pb-24 text-center">
+            <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                </svg>
+                Guía Digital en PDF • Para Principiantes
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+                Cómo organizar tus ingresos:
+                <span class="block text-emerald-400 mt-1">Guía práctica para principiantes</span>
+            </h1>
+
+            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+                Aprende a darle un rumbo claro a tu dinero desde el primer día, con pasos sencillos, un ejemplo real de 2.000 Bs. y hábitos fáciles de aplicar en tu día a día.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pago" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-bold text-base sm:text-lg px-8 py-4 rounded-xl shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5">
+                    Obtener la guía por 2.000 Bs.
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+                <a href="#contenido" class="w-full sm:w-auto inline-flex items-center justify-center text-slate-300 hover:text-white font-medium text-sm sm:text-base px-6 py-3 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors">
+                    Ver qué incluye
+                </a>
+            </div>
+
+            <div class="mt-10 pt-8 border-t border-slate-800 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm text-slate-400">
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Formato PDF listo para leer en el móvil
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Cobro rápido por Pago Móvil
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Entrega a tu correo tras verificar
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Contenido de la Guía -->
+    <section id="contenido" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">¿Qué incluye la guía?</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+                    Pasos claros para ordenar tu dinero
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Todo explicado de forma práctica para principiantes, sin tecnicismos ni complicación.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center mb-4 font-bold">
+                        01
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Pasos prácticos desde cero</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Define tu ingreso real disponible y el período que debe cubrir (semana, quincena o mes) antes de realizar gastos.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center mb-4 font-bold">
+                        02
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Distribución 50/30/20 (Ejemplo 2.000 Bs.)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Aprende a dividir <strong>2.000 Bs.</strong> en necesidades básicas (1.000 Bs.), gastos variables/disfrute (600 Bs.) y fondo de respiro/ahorro (400 Bs.).
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center mb-4 font-bold">
+                        03
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Págate a ti mismo primero</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Cómo apartar tu colchón o ahorro apenas recibes tu dinero, evitando depender de lo que supuestamente sobre al final.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center mb-4 font-bold">
+                        04
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Registro de gastos de 7 días</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Un método simple para anotar salidas diarias en una nota o libreta durante una semana y detectar dónde se escapa el saldo.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center mb-4 font-bold">
+                        05
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Trampas comunes de principiantes</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Evita gastar solo porque hay saldo, comprar sin lista, confundir antojos con emergencias o abandonar el plan por un mal día.
+                    </p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all">
+                    <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center mb-4 font-bold">
+                        06
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mb-2">Checklist rápido de ingresos</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Lista de control paso a paso para aplicar cada vez que recibas dinero y mantener orden sin complicaciones.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Pago Móvil y Formulario -->
+    <section id="pago" class="py-16 sm:py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+                    Oferta Especial • 2.000 Bs.
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+                    Realiza tu Pago Móvil y envía tu comprobante
+                </h2>
+                <p class="text-slate-600 mt-2">
+                    Copia los datos exactos, haz la transferencia por Pago Móvil y completa el formulario para recibir tu guía en PDF.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Columna Izquierda: Precio + Contador + Datos de Pago Móvil -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Precio de la guía</span>
+                            <span id="card-timer" class="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold px-2.5 py-1 rounded-md">
+                                05:00
+                            </span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl sm:text-5xl font-extrabold text-white">2.000</span>
+                            <span class="text-xl font-bold text-emerald-400">Bs.</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-2">
+                            Guía digital completa en formato PDF.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta Datos de Pago Móvil -->
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
+                        <div class="flex items-center gap-3 pb-4 mb-4 border-b border-slate-100">
+                            <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900">Datos de Pago Móvil</h3>
+                                <p class="text-xs text-slate-500">Toca "Copiar" en cada campo</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <!-- CI -->
+                            <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <div>
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">CI</p>
+                                    <p class="font-bold text-slate-900 text-sm sm:text-base font-mono">32557438</p>
+                                </div>
+                                <button type="button" onclick="copiarDato('32557438', this)" class="px-3 py-1.5 bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 hover:border-emerald-300 rounded-lg text-xs font-semibold transition-colors">
+                                    Copiar
+                                </button>
+                            </div>
+
+                            <!-- BANCO -->
+                            <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <div>
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">BANCO</p>
+                                    <p class="font-bold text-slate-900 text-sm sm:text-base font-mono">0175</p>
+                                </div>
+                                <button type="button" onclick="copiarDato('0175', this)" class="px-3 py-1.5 bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 hover:border-emerald-300 rounded-lg text-xs font-semibold transition-colors">
+                                    Copiar
+                                </button>
+                            </div>
+
+                            <!-- TLF -->
+                            <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <div>
+                                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">TLF</p>
+                                    <p class="font-bold text-slate-900 text-sm sm:text-base font-mono">04123482184</p>
+                                </div>
+                                <button type="button" onclick="copiarDato('04123482184', this)" class="px-3 py-1.5 bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-300 hover:border-emerald-300 rounded-lg text-xs font-semibold transition-colors">
+                                    Copiar
+                                </button>
+                            </div>
+
+                            <!-- MONTO -->
+                            <div class="flex items-center justify-between bg-emerald-50/80 border border-emerald-200 rounded-xl p-3">
+                                <div>
+                                    <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">MONTO</p>
+                                    <p class="font-extrabold text-emerald-900 text-base">2.000 Bs.</p>
+                                </div>
+                                <button type="button" onclick="copiarDato('2.000 Bs.', this)" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition-colors">
+                                    Copiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario de Comprobante -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-900 mb-1">Reporta tu pago aquí</h3>
+                    <p class="text-sm text-slate-500 mb-6">
+                        Ingresa tus datos, el número de referencia y sube la captura de tu Pago Móvil.
+                    </p>
+
+                    <form id="payment-form" class="space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-sm font-semibold text-slate-700 mb-1.5">Nombre *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm">
+                        </div>
+
+                        <div>
+                            <label for="correo" class="block text-sm font-semibold text-slate-700 mb-1.5">Correo electrónico *</label>
+                            <input type="email" id="correo" name="correo" required placeholder="tucorreo@ejemplo.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="banco" class="block text-sm font-semibold text-slate-700 mb-1.5">Banco de origen *</label>
+                                <select id="banco" name="banco" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outlin
